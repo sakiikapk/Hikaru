@@ -1,0 +1,10 @@
+{
+  "name": "kaotype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "好みの顔タイプ診断 KaoType",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0"
+  }
+}

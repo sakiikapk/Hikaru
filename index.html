@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KaoType - 好みの顔タイプ診断</title>
+  <meta name="description" content="二択を20回選ぶだけで、あなたの「好みの顔」をAIが言語化する診断アプリ">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 導入画面 -->
+    <section id="screen-intro" class="screen active">
+      <div class="intro-card">
+        <h1 class="logo">Kao<span>Type</span></h1>
+        <p class="tagline">好みの顔タイプ診断</p>
+        <div class="intro-desc">
+          <p>左右に表示される2つの顔から、<br><strong>直感で好みの方をタップ</strong>するだけ。</p>
+          <p>20回の選択から、あなたの「好みの顔」を<br>AIが分析して言語化します。</p>
+          <p class="intro-note">所要時間：約90秒 / 考えこまず直感でOK</p>
+        </div>
+        <button id="btn-start" class="btn-primary">はじめる</button>
+      </div>
+    </section>
+
+    <!-- 診断画面 -->
+    <section id="screen-quiz" class="screen">
+      <header class="quiz-header">
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progress-fill"></div></div>
+          <span id="progress-label">1 / 20</span>
+        </div>
+      </header>
+      <p class="quiz-question">どちらの顔が好み？</p>
+      <div class="face-pair">
+        <button id="face-left" class="face-card" aria-label="左の顔を選ぶ"></button>
+        <div class="vs-badge">VS</div>
+        <button id="face-right" class="face-card" aria-label="右の顔を選ぶ"></button>
+      </div>
+      <div class="quiz-footer">
+        <button id="btn-undo" class="btn-ghost" disabled>← 1つ前をやり直す</button>
+      </div>
+    </section>
+
+    <!-- 分析中画面 -->
+    <section id="screen-loading" class="screen">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <p>あなたの好みを分析中…</p>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <p class="result-heading">あなたの好みタイプは</p>
+        <h2 id="result-type-name">--</h2>
+        <p id="result-catchphrase" class="result-catch"></p>
+        <p id="result-description" class="result-desc"></p>
+
+        <h3 class="result-sub">あなたが選び続けた顔 TOP3</h3>
+        <div id="result-top-faces" class="top-faces"></div>
+
+        <h3 class="result-sub">こだわりポイント</h3>
+        <div id="result-axes" class="axes-list"></div>
+
+        <div class="consistency-box">
+          <span>一貫性スコア</span>
+          <strong id="result-consistency">--%</strong>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-share" class="btn-primary">結果をシェア</button>
+          <button id="btn-retry" class="btn-ghost">もう一度診断する</button>
+        </div>
+        <p id="share-feedback" class="share-feedback"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/faces.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/pairs.js"></script>
+  <script src="js/verbalize.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
